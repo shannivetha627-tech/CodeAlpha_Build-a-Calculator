@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #fbc2eb, #a18cd1);
+      }
+
+      .calculator {
+        background: #ffffffee;
+        padding: 20px;
+        width: 280px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+        border-top: 6px solid #d946ef; /* pink-purple accent */
+        background: url(https://wallpapers.com/images/hd/aesthetic-light-pink-background-edte971xegqvrbbl.jpg);
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-attachment: fixed;
+      }
+      .display {
+        width: 100%;
+        height: 50px;
+        background: linear-gradient(135deg, #f472b6, #c084fc);
+        color: white;
+        border: none;
+        margin-bottom: 12px;
+        text-align: right;
+        padding: 10px;
+        font-size: 20px;
+        border-radius: 6px;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      button {
+        padding: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        background: #fce7f3;
+        border-radius: 6px;
+        color: #6b21a8;
+      }
+
+      button:hover {
+        background: #fbcfe8;
+      }
+
+      .operator {
+        background: #e9d5ff;
+        color: #6b21a8;
+      }
+
+      .clear {
+        background: #fda4af;
+        color: #7f1d1d;
+        grid-column: span 2;
+      }
+
+      .equal {
+        background: linear-gradient(135deg, #ec4899, #a855f7);
+        color: white;
+        grid-column: span 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <div id="display" class="display">0</div>
+
+      <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="addOperator('/')">÷</button>
+
+        <button onclick="addNumber('7')">7</button>
+        <button onclick="addNumber('8')">8</button>
+        <button onclick="addNumber('9')">9</button>
+        <button class="operator" onclick="addOperator('*')">×</button>
+
+        <button onclick="addNumber('4')">4</button>
+        <button onclick="addNumber('5')">5</button>
+        <button onclick="addNumber('6')">6</button>
+        <button class="operator" onclick="addOperator('-')">−</button>
+
+        <button onclick="addNumber('1')">1</button>
+        <button onclick="addNumber('2')">2</button>
+        <button onclick="addNumber('3')">3</button>
+        <button class="operator" onclick="addOperator('+')">+</button>
+
+        <button onclick="addNumber('0')">0</button>
+        <button onclick="addNumber('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <script>
+      let display = document.getElementById("display");
+
+      function addNumber(num) {
+        if (display.innerText === "0") {
+          display.innerText = num;
+        } else {
+          display.innerText += num;
+        }
+      }
+
+      function addOperator(op) {
+        let last = display.innerText.slice(-1);
+        if ("+-*/".includes(last)) return;
+        display.innerText += op;
+      }
+
+      function clearDisplay() {
+        display.innerText = "0";
+      }
+
+      function deleteLast() {
+        display.innerText = display.innerText.slice(0, -1);
+        if (display.innerText === "") display.innerText = "0";
+      }
+
+      function calculate() {
+        try {
+          display.innerText = eval(display.innerText);
+        } catch {
+          display.innerText = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>
